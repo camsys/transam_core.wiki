@@ -1,4 +1,4 @@
-# API V1 Documentation Table of Contents
+# API V1 Table of Contents
 1. [[General API Notes|API-V1-Documentation#general-api-notes]]
 1. [[Authentication|API-V1-Documentation#authentication]]
 
