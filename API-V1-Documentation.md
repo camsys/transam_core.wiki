@@ -2,6 +2,8 @@
 1. [[General API Notes|API-V1-Documentation#general-api-notes]]
 1. [[User Authentication|API-V1-Documentation#user-authentication]]
 1. [[Users|API-V1-Documentation#users]]
+1. [[Organizations|API-V1-Documentation#organizations]]
+1. [[Assets|API-V1-Documentation#assets]]
 
 # General API Notes
 ## Response Formatting
@@ -147,7 +149,7 @@ If successful, will return a success message and a user data hash. For example:
 List users for a specific organization
 
 ### Url
-    POST api/v1/users/list
+    POST api/v1/users
 
 ### Request
 Request must contain the following parameters:
@@ -184,3 +186,32 @@ If successful, will return a success message and a organization data hash and li
     }
 }
 ```
+# Organizations
+
+## 1. Profile
+
+### Description
+Retrieve organization basic information
+
+### Url
+    POST api/v1/organizations/{id}
+
+### Request
+Request must contain the following parameters in URL:
+
+* id _number_ [REQUIRED]
+
+### Response
+If successful, will return a success message and a organization data hash. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "name": "Test Organization",
+        "short_name": "TO"
+    }
+}
+```
+# Assets
