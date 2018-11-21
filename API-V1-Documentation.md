@@ -1,0 +1,100 @@
+# API V1 Documentation Table of Contents
+1. [[General API Notes|API-V1-Documentation#general-api-notes]]
+1. [[Authentication|API-V1-Documentation#authentication]]
+
+# General API Notes
+## Response Formatting
+TransAM uses the [[JSend Specification|https://labs.omniti.com/labs/jsend]] for for all API JSON responses.
+
+**examples**
+```
+{
+    "status" : "success",
+    "data" : {
+        "post" : { "id" : 1, "title" : "A blog post", "body" : "Some useful content" }
+     }
+}
+{
+    "status" : "fail",
+    "data" : { "title" : "A title is required" }
+}
+```
+
+## Format of URL
+
+    <base_url>/api/v1/<object>/<method>
+
+## Authentication
+
+In all requests, a X-User-Email and X-User-Token must be passed along with the request as a header. 
+
+Example: 
+
+    --header "X-User-Email: test_user@email.com" --header "X-User-Token: vEUuxxx5zH9Z1wgZQ7PU"
+
+If these headers are not provided, then request would be rejected.
+
+# User Authentication
+
+## 1. Sign In
+
+### Description
+Sign in an existing user, receiving auth token in response. After 4 failed attempts, account will be locked for 5 minutes.
+
+### Url
+    POST api/v1/sign_in
+
+### Request
+Request must contain the following parameters, wrapped in a user object:
+
+* email _str_ [REQUIRED]
+* password _str_ [REQUIRED]
+
+Example:
+
+```
+{
+ "email": "test_user@email.com", 
+ "password": "testpw"
+}
+```
+
+### Response
+If successful, will return a success message and a session hash with authentication token. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "message": "User Signed In Successfully",
+        "session": {
+            "email": "test_user@email.com",
+            "authentication_token": "_RGWWTV8YipKp15jmUwU",
+            "failed_attempts": 0
+        }
+    }
+}
+```
+
+## 2. Sign Out
+
+### Description
+Sign out a user, reseting their auth token.
+
+### Url
+    DELETE api/v1/sign_out
+
+### Request
+Request must include X-User-Email and X-User-Token headers to identify user. No request body is needed.
+
+### Response
+If successful, will return a success message. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "message": "User test_user@email.com successfully signed out."
+    }
+}
+```
