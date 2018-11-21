@@ -110,7 +110,7 @@ If successful, will return a success message. For example:
 Retrieve user profile information
 
 ### Url
-    POST api/v1/users/profile
+    GET api/v1/users/profile
 
 ### Request
 Request must contain the following parameters:
@@ -149,7 +149,7 @@ If successful, will return a success message and a user data hash. For example:
 List users for a specific organization
 
 ### Url
-    POST api/v1/users
+    GET api/v1/users
 
 ### Request
 Request must contain the following parameters:
@@ -194,7 +194,7 @@ If successful, will return a success message and a organization data hash and li
 Retrieve organization basic information
 
 ### Url
-    POST api/v1/organizations/{id}
+    GET api/v1/organizations/{id}
 
 ### Request
 Request must contain the following parameters in URL:
@@ -202,7 +202,7 @@ Request must contain the following parameters in URL:
 * id _number_ [REQUIRED]
 
 ### Response
-If successful, will return a success message and a organization data hash. For example:
+If successful, will return a success message and an organization data hash. For example:
 
 ```
 {
@@ -215,3 +215,28 @@ If successful, will return a success message and a organization data hash. For e
 }
 ```
 # Assets
+## 1. Profile
+
+### Description
+Retrieve asset basic information
+
+### Url
+    GET api/v1/assets/{id}
+
+### Request
+Request must contain the following parameters in URL:
+
+* id _number_ [REQUIRED]
+
+### Response
+If successful, will return a success message and an asset data hash. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "object_key": "A37I2NLMBFLG",
+        "asset_tag": "TEST_ASSET_TAG"
+    }
+}
+```
