@@ -1,4 +1,4 @@
-# API V1 Table of Contents
+# Table of Contents
 1. [[General API Notes|API-V1-Documentation#general-api-notes]]
 1. [[Authentication|API-V1-Documentation#authentication]]
 
@@ -45,7 +45,7 @@ Sign in an existing user, receiving auth token in response. After 4 failed attem
     POST api/v1/sign_in
 
 ### Request
-Request must contain the following parameters, wrapped in a user object:
+Request must contain the following parameters:
 
 * email _str_ [REQUIRED]
 * password _str_ [REQUIRED]
@@ -79,7 +79,7 @@ If successful, will return a success message and a session hash with authenticat
 ## 2. Sign Out
 
 ### Description
-Sign out a user, reseting their auth token.
+Sign out a user, reseting user auth token.
 
 ### Url
     DELETE api/v1/sign_out
@@ -95,6 +95,91 @@ If successful, will return a success message. For example:
     "status": "success",
     "data": {
         "message": "User test_user@email.com successfully signed out."
+    }
+}
+```
+
+# Users
+
+## 1. Profile
+
+### Description
+Retrieve user profile information
+
+### Url
+    POST api/v1/users/profile
+
+### Request
+Request must contain the following parameters:
+
+* email _str_ [REQUIRED]
+
+Example:
+
+```
+{
+ "email": "test_user@email.com"
+}
+```
+
+### Response
+If successful, will return a success message and a user data hash. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "name": "test user",
+        "email": "test_user@email.com",
+        "organization": {
+            "id": 1,
+            "name": "Test Organization",
+            "short_name": "TO"
+        }
+    }
+}
+```
+## 2. List
+
+### Description
+List users for a specific organization
+
+### Url
+    POST api/v1/users/list
+
+### Request
+Request must contain the following parameters:
+
+* organization_id _number_ [REQUIRED]
+
+Example:
+
+```
+{
+ "organization_id": 1
+}
+```
+
+### Response
+If successful, will return a success message and a organization data hash and list of user data. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "organization": {
+            "id": 1,
+            "name": "Test Organization",
+            "short_name": "TO"
+        },
+        "users": [
+            {
+                "id": 1,
+                "name": "Test User",
+                "email": "test_user@email.com"
+            }
+        ]
     }
 }
 ```
