@@ -1,6 +1,7 @@
 # Table of Contents
 1. [[General API Notes|API-V1-Documentation#general-api-notes]]
 1. [[Authentication|API-V1-Documentation#authentication]]
+1. [[Users|API-V1-Documentation#users]]
 
 # General API Notes
 ## Response Formatting
