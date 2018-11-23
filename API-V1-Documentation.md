@@ -221,12 +221,12 @@ If successful, will return a success message and an organization data hash. For 
 Retrieve asset basic information
 
 ### Url
-    GET api/v1/assets/{id}
+    GET api/v1/assets/{object_key}
 
 ### Request
 Request must contain the following parameters in URL:
 
-* id _number_ [REQUIRED]
+* object_key _number_ [REQUIRED]
 
 ### Response
 If successful, will return a success message and an asset data hash. For example:
@@ -236,7 +236,12 @@ If successful, will return a success message and an asset data hash. For example
     "status": "success",
     "data": {
         "object_key": "A37I2NLMBFLG",
-        "asset_tag": "TEST_ASSET_TAG"
+        "asset_tag": "TEST_ASSET_TAG",
+        "organization_id": 1,
+        "asset_type": "Test Asset Type",
+        "asset_subtype": "Test Asset Subtype",
+        "description": "This is a test asset",
+        "in_service_date": "11/23/2018"
     }
 }
 ```
