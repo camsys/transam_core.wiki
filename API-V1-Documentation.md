@@ -238,10 +238,48 @@ If successful, will return a success message and an asset data hash. For example
         "object_key": "A37I2NLMBFLG",
         "asset_tag": "TEST_ASSET_TAG",
         "organization_id": 1,
-        "asset_type": "Test Asset Type",
+        "transam_assetible_type": "Test Type",
         "asset_subtype": "Test Asset Subtype",
         "description": "This is a test asset",
         "in_service_date": "11/23/2018"
     }
 }
+```
+## 2. List
+
+### Description
+Return basic info for a list of paginated assets 
+
+### Url
+    GET api/v1/assets
+
+### Request
+Request must contain the following parameters in URL (used to filter assets, TBD):
+
+### Response
+If successful, will return a success message and an asset data hash. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "assets": [{
+            "object_key": "A37I2NLMBFLG",
+            "asset_tag": "TEST_ASSET_TAG",
+            "organization_id": 1,
+            "transam_assetible_type": "Test Type",
+            "asset_subtype_id": "1"
+        }]
+    }
+}
+```
+### Pagination
+Pagination information are embedded in the **Link Header** of the response, for example:
+```
+Link: <http://localhost:3000/assets?page=1>; rel="first",
+  <http://localhost:3000/assets?page=173>; rel="last",
+  <http://localhost:3000/assets?page=6>; rel="next",
+  <http://localhost:3000/assets?page=4>; rel="prev"
+Total: 4321
+Per-Page: 10
 ```
