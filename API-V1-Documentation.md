@@ -135,13 +135,15 @@ If successful, will return a user data hash. For example:
 {
     "status": "success",
     "data": {
-        "id": 1,
-        "name": "test user",
-        "email": "test_user@email.com",
-        "organization": {
+        "user": {
             "id": 1,
-            "name": "Test Organization",
-            "short_name": "TO"
+            "name": "test user",
+            "email": "test_user@email.com",
+            "organization": {
+                "id": 1,
+                "name": "Test Organization",
+                "short_name": "TO"
+            }
         }
     }
 }
@@ -211,9 +213,11 @@ If successful, will return an organization data hash. For example:
 {
     "status": "success",
     "data": {
-        "id": 1,
-        "name": "Test Organization",
-        "short_name": "TO"
+        "organization": {
+            "id": 1,
+            "name": "Test Organization",
+            "short_name": "TO"
+        }
     }
 }
 ```
@@ -238,13 +242,15 @@ If successful, will return an asset data hash. For example:
 {
     "status": "success",
     "data": {
-        "object_key": "A37I2NLMBFLG",
-        "asset_tag": "TEST_ASSET_TAG",
-        "organization_id": 1,
-        "transam_assetible_type": "Test Type",
-        "asset_subtype": "Test Asset Subtype",
-        "description": "This is a test asset",
-        "in_service_date": "11/23/2018"
+        "asset": {
+            "object_key": "A37I2NLMBFLG",
+            "asset_tag": "TEST_ASSET_TAG",
+            "organization_id": 1,
+            "transam_assetible_type": "Test Type",
+            "asset_subtype": "Test Asset Subtype",
+            "description": "This is a test asset",
+            "in_service_date": "11/23/2018"
+        }
     }
 }
 ```
@@ -309,18 +315,20 @@ If successful, will return image array. For example:
 ```
 {
     "status": "success",
-    "data": [
-        {
-            "object_key": "A3CN063DDED2",
-            "description": "test image 1"
-            "url": "http://sample.com/test_image_1.png"
-        },
-        {
-            "object_key": "A4CN0D3DDEF2",
-            "description": "test image 2"
-            "url": "http://sample.com/test_image_2.png"
-        }
-    ]
+    "data": {
+        "images": [
+            {
+                "object_key": "A3CN063DDED2",
+                "description": "test image 1"
+                "url": "http://sample.com/test_image_1.png"
+            },
+            {
+                "object_key": "A4CN0D3DDEF2",
+                "description": "test image 2"
+                "url": "http://sample.com/test_image_2.png"
+            }
+        ]
+    }
 }
 ```
 ## 2. Create
@@ -346,9 +354,11 @@ If successful, will return uploaded image data. For example:
 {
     "status": "success",
     "data": {
-        "object_key": "A3CN063DDED2",
-        "description": "test image 1"
-        "url": "http://sample.com/test_image_1.png"
+        "image": {
+            "object_key": "A3CN063DDED2",
+            "description": "test image 1"
+            "url": "http://sample.com/test_image_1.png"
+        }
     }
 }
 ```
@@ -376,9 +386,11 @@ If successful, will return updated image data. For example:
 {
     "status": "success",
     "data": {
-        "object_key": "A3CN063DDED2",
-        "description": "updated test image 1"
-        "url": "http://sample.com/test_image_1.png"
+        "image": {
+            "object_key": "A3CN063DDED2",
+            "description": "updated test image 1"
+            "url": "http://sample.com/test_image_1.png"
+        }
     }
 }
 ```
@@ -431,18 +443,20 @@ If successful, will return document array. For example:
 ```
 {
     "status": "success",
-    "data": [
-        {
-            "object_key": "A3CN063DDED2",
-            "description": "test document 1"
-            "url": "http://sample.com/test_doc_1.pdf"
-        },
-        {
-            "object_key": "A4CN0D3DDEF2",
-            "description": "test document 2"
-            "url": "http://sample.com/test_doc_2.pdf"
-        }
-    ]
+    "data": {
+        "documents": [
+            {
+                "object_key": "A3CN063DDED2",
+                "description": "test document 1"
+                "url": "http://sample.com/test_doc_1.pdf"
+            },
+            {
+                "object_key": "A4CN0D3DDEF2",
+                "description": "test document 2"
+                "url": "http://sample.com/test_doc_2.pdf"
+            }
+        ]
+    }
 }
 ```
 ## 2. Create
@@ -468,9 +482,11 @@ If successful, will return uploaded document data. For example:
 {
     "status": "success",
     "data": {
-        "object_key": "A3CN063DDED2",
-        "description": "test document 1"
-        "url": "http://sample.com/test_doc_1.pdf"
+        "document": {
+            "object_key": "A3CN063DDED2",
+            "description": "test document 1"
+            "url": "http://sample.com/test_doc_1.pdf"
+        }
     }
 }
 ```
@@ -498,9 +514,11 @@ If successful, will return updated document data. For example:
 {
     "status": "success",
     "data": {
-        "object_key": "A3CN063DDED2",
-        "description": "updated test document 1"
-        "url": "http://sample.com/test_doc_1.pdf"
+        "document": {
+            "object_key": "A3CN063DDED2",
+            "description": "updated test document 1"
+            "url": "http://sample.com/test_doc_1.pdf"
+        }
     }
 }
 ```
