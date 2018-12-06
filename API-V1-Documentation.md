@@ -4,6 +4,9 @@
 1. [[Users|API-V1-Documentation#users]]
 1. [[Organizations|API-V1-Documentation#organizations]]
 1. [[Assets|API-V1-Documentation#assets]]
+1. [[Images|API-V1-Documentation#images]]
+1. [[Documents|API-V1-Documentation#documents]]
+
 
 # General API Notes
 ## Response Formatting
@@ -126,7 +129,7 @@ Example:
 ```
 
 ### Response
-If successful, will return a success message and a user data hash. For example:
+If successful, will return a user data hash. For example:
 
 ```
 {
@@ -165,7 +168,7 @@ Example:
 ```
 
 ### Response
-If successful, will return a success message and a organization data hash and list of user data. For example:
+If successful, will return an organization data hash and list of user data. For example:
 
 ```
 {
@@ -202,7 +205,7 @@ Request must contain the following parameters in URL:
 * id _number_ [REQUIRED]
 
 ### Response
-If successful, will return a success message and an organization data hash. For example:
+If successful, will return an organization data hash. For example:
 
 ```
 {
@@ -226,10 +229,10 @@ Retrieve asset basic information
 ### Request
 Request must contain the following parameters in URL:
 
-* object_key _number_ [REQUIRED]
+* object_key _string_ [REQUIRED]
 
 ### Response
-If successful, will return a success message and an asset data hash. For example:
+If successful, will return an asset data hash. For example:
 
 ```
 {
@@ -257,7 +260,7 @@ Return basic info for a list of paginated assets
 Request must contain the following parameters in URL (used to filter assets, TBD):
 
 ### Response
-If successful, will return a success message and an asset data hash. For example:
+If successful, will return asset data array. For example:
 
 ```
 {
@@ -282,4 +285,248 @@ Link: <http://localhost:3000/assets?page=1>; rel="first",
   <http://localhost:3000/assets?page=4>; rel="prev"
 Total: 4321
 Per-Page: 10
+```
+# Images
+## 1. Index
+
+### Description
+List images
+
+### Url
+    GET api/v1/{imageable_type}/{imageable_id}/images
+    e.g., api/v1/assets/A3CFFNMLECIAd/images
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* imageable_type _string_ [REQUIRED]
+* imageable_id _string_ [REQUIRED]
+
+### Response
+If successful, will return image array. For example:
+
+```
+{
+    "status": "success",
+    "data": [
+        {
+            "object_key": "A3CN063DDED2",
+            "description": "test image 1"
+            "url": "http://sample.com/test_image_1.png"
+        },
+        {
+            "object_key": "A4CN0D3DDEF2",
+            "description": "test image 2"
+            "url": "http://sample.com/test_image_2.png"
+        }
+    ]
+}
+```
+## 2. Create
+
+### Description
+Upload one image
+
+### Url
+    POST api/v1/{imageable_type}/{imageable_id}/images
+    e.g., api/v1/assets/A3CFFNMLECIAd/images
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* imageable_type _string_ [REQUIRED]
+* imageable_id _string_ [REQUIRED]
+
+### Response
+If successful, will return uploaded image data. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "object_key": "A3CN063DDED2",
+        "description": "test image 1"
+        "url": "http://sample.com/test_image_1.png"
+    }
+}
+```
+## 3. Update
+
+### Description
+Update one image
+
+### Url
+    PATCH/PUT api/v1/{imageable_type}/{imageable_id}/images/{id}
+    e.g., api/v1/assets/A3CFFNMLECIAd/images/A3CN063DDED2
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* imageable_type _string_ [REQUIRED]
+* imageable_id _string_ [REQUIRED]
+* id _string [required]
+
+### Response
+If successful, will return updated image data. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "object_key": "A3CN063DDED2",
+        "description": "updated test image 1"
+        "url": "http://sample.com/test_image_1.png"
+    }
+}
+```
+## 4. Destroy
+
+### Description
+Delete one image
+
+### Url
+    DELETE api/v1/{imageable_type}/{imageable_id}/images/{id}
+    e.g., api/v1/assets/A3CFFNMLECIAd/images/A3CN063DDED2
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* imageable_type _string_ [REQUIRED]
+* imageable_id _string_ [REQUIRED]
+* id _string [required]
+
+### Response
+If successful, will return empty data hash. For example:
+
+```
+{
+    "status": "success",
+    "data": {}
+}
+```
+# Documents
+## 1. Index
+
+### Description
+List documents
+
+### Url
+    GET api/v1/{documentable_type}/{documentable_id}/documents
+    e.g., api/v1/assets/A3CFFNMLECIAd/documents
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* documentable_type _string_ [REQUIRED]
+* documentable_id _string_ [REQUIRED]
+
+### Response
+If successful, will return document array. For example:
+
+```
+{
+    "status": "success",
+    "data": [
+        {
+            "object_key": "A3CN063DDED2",
+            "description": "test document 1"
+            "url": "http://sample.com/test_doc_1.pdf"
+        },
+        {
+            "object_key": "A4CN0D3DDEF2",
+            "description": "test document 2"
+            "url": "http://sample.com/test_doc_2.pdf"
+        }
+    ]
+}
+```
+## 2. Create
+
+### Description
+Upload one document
+
+### Url
+    POST api/v1/{documentable_type}/{documentable_id}/documents
+    e.g., api/v1/assets/A3CFFNMLECIAd/documents
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* documentable_type _string_ [REQUIRED]
+* documentable_id _string_ [REQUIRED]
+
+### Response
+If successful, will return uploaded document data. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "object_key": "A3CN063DDED2",
+        "description": "test document 1"
+        "url": "http://sample.com/test_doc_1.pdf"
+    }
+}
+```
+## 3. Update
+
+### Description
+Update one document
+
+### Url
+    PATCH/PUT api/v1/{documentable_type}/{documentable_id}/documents/{id}
+    e.g., api/v1/assets/A3CFFNMLECIAd/documents/A3CN063DDED2
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* documentable_type _string_ [REQUIRED]
+* documentable_id _string_ [REQUIRED]
+* id _string [required]
+
+### Response
+If successful, will return updated document data. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "object_key": "A3CN063DDED2",
+        "description": "updated test document 1"
+        "url": "http://sample.com/test_doc_1.pdf"
+    }
+}
+```
+## 4. Destroy
+
+### Description
+Delete one document
+
+### Url
+    DELETE api/v1/{documentable_type}/{documentable_id}/documents/{id}
+    e.g., api/v1/assets/A3CFFNMLECIAd/documents/A3CN063DDED2
+
+
+### Request
+Request must contain the following parameters in URL:
+
+* documentable_type _string_ [REQUIRED]
+* documentable_id _string_ [REQUIRED]
+* id _string [required]
+
+### Response
+If successful, will return empty data hash. For example:
+
+```
+{
+    "status": "success",
+    "data": {}
+}
 ```
