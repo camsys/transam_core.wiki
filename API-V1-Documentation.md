@@ -263,7 +263,9 @@ Return basic info for a list of paginated assets
     GET api/v1/assets
 
 ### Request
-Request must contain the following parameters in URL (used to filter assets, TBD):
+Request contains the following parameters:
+* page _number_ [OPTIONAL]
+* page_size _number_ [OPTIONAL]
 
 ### Response
 If successful, will return asset data array. For example:
