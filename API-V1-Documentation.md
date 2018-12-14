@@ -51,7 +51,7 @@ Sign in an existing user, receiving auth token in response. After 4 failed attem
     POST api/v1/sign_in
 
 ### Request
-Request must contain the following parameters:
+Request must contain following parameters:
 
 * email _str_ [REQUIRED]
 * password _str_ [REQUIRED]
@@ -116,7 +116,7 @@ Retrieve user profile information
     GET api/v1/users/profile
 
 ### Request
-Request must contain the following parameters:
+Request must contain following parameters:
 
 * email _str_ [REQUIRED]
 
@@ -157,7 +157,7 @@ List users for a specific organization
     GET api/v1/users
 
 ### Request
-Request must contain the following parameters:
+Request must contain following parameters:
 
 * organization_id _number_ [REQUIRED]
 
@@ -202,7 +202,7 @@ Retrieve organization basic information
     GET api/v1/organizations/{id}
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * id _number_ [REQUIRED]
 
@@ -231,7 +231,7 @@ Retrieve asset basic information
     GET api/v1/assets/{object_key}
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * object_key _string_ [REQUIRED]
 
@@ -263,7 +263,7 @@ Return basic info for a list of paginated assets
     GET api/v1/assets
 
 ### Request
-Request contains the following parameters:
+Request contains following parameters:
 * page _number_ [OPTIONAL]
 * page_size _number_ [OPTIONAL]
 
@@ -306,7 +306,7 @@ List images
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * imageable_type _string_ [REQUIRED]
 * imageable_id _string_ [REQUIRED]
@@ -344,10 +344,13 @@ Upload one image
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * imageable_type _string_ [REQUIRED]
 * imageable_id _string_ [REQUIRED]
+Then, contain following parameters in POST Body:
+* image _file_ [REQUIRED]
+* description _string_ [OPTIONAL]
 
 ### Response
 If successful, will return uploaded image data. For example:
@@ -375,7 +378,7 @@ Update one image
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * imageable_type _string_ [REQUIRED]
 * imageable_id _string_ [REQUIRED]
@@ -407,7 +410,7 @@ Delete one image
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * imageable_type _string_ [REQUIRED]
 * imageable_id _string_ [REQUIRED]
@@ -434,7 +437,7 @@ List documents
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * documentable_type _string_ [REQUIRED]
 * documentable_id _string_ [REQUIRED]
@@ -472,10 +475,14 @@ Upload one document
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * documentable_type _string_ [REQUIRED]
 * documentable_id _string_ [REQUIRED]
+
+Then, contain following parameters in POST Body:
+* document _file_ [REQUIRED]
+* description _string_ [OPTIONAL]
 
 ### Response
 If successful, will return uploaded document data. For example:
@@ -503,7 +510,7 @@ Update one document
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * documentable_type _string_ [REQUIRED]
 * documentable_id _string_ [REQUIRED]
@@ -535,7 +542,7 @@ Delete one document
 
 
 ### Request
-Request must contain the following parameters in URL:
+Request must contain following parameters in URL:
 
 * documentable_type _string_ [REQUIRED]
 * documentable_id _string_ [REQUIRED]
