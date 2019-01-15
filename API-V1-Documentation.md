@@ -74,6 +74,7 @@ If successful, will return a success message and a session hash with authenticat
     "data": {
         "message": "User Signed In Successfully",
         "session": {
+            "name": "test user",
             "email": "test_user@email.com",
             "authentication_token": "_RGWWTV8YipKp15jmUwU",
             "failed_attempts": 0
