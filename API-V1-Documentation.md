@@ -337,7 +337,7 @@ If successful, will return image array. For example:
 ## 2. Create
 
 ### Description
-Upload one image
+Upload one image. This version of the API uses base64 to encode and transfer the image data.
 
 ### Url
     POST api/v1/{imageable_type}/{imageable_id}/images
@@ -350,8 +350,14 @@ Request must contain following parameters in URL:
 * imageable_type _string_ [REQUIRED]
 * imageable_id _string_ [REQUIRED]
 Then, contain following parameters in POST Body:
-* image _file_ [REQUIRED]
-* description _string_ [OPTIONAL]
+* image _base64 string_ [REQUIRED]
+* original_filename _string_ [REQUIRED]
+* content_type _string_ [REQUIRED]
+* description _string_ [REQUIRED] (can be empty string)
+* image_classification_id _integer_ [OPTIONAL]
+* compass_point
+* latitude
+* longitude
 
 ### Response
 If successful, will return uploaded image data. For example:
