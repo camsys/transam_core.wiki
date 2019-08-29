@@ -1,4 +1,9 @@
-# Images
+## Table of Contents
+1. [Index](Images#1-index)
+1. [Create](Images#2-create)
+1. [Update](Images#3-update)
+1. [Destroy](Images#4-destroy)
+
 ## 1. Index
 
 ### Description
