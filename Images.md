@@ -58,9 +58,9 @@ Then, contain following parameters in POST Body:
 * content_type _string_ [REQUIRED]
 * description _string_ [REQUIRED] (can be empty string)
 * image_classification_id _integer_ [OPTIONAL]
-* compass_point
-* latitude
-* longitude
+* compass_point _string_ [OPTIONAL] (N NE E SE S SW W NW)
+* latitude _float_ [OPTIONAL]
+* longitude _float_ [OPTIONAL]
 
 ### Response
 If successful, will return uploaded image data. For example:
