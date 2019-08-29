@@ -53,14 +53,15 @@ Upload one image. This version of the API uses base64 to encode and transfer the
 
 
 ### Request
-Request must contain following parameters in URL:
+Request must contain the following parameters in the URL:
 
 * imageable_type _string_ [REQUIRED]
 * imageable_id _string_ [REQUIRED]
-Then, contain following parameters in POST Body:
+
+And the following parameters in the POST Body:
 * image _base64 string_ [REQUIRED]
 * original_filename _string_ [REQUIRED]
-* content_type _string_ [REQUIRED]
+* content_type _string_ [REQUIRED] (e.g "image/jpeg")
 * description _string_ [REQUIRED] (can be empty string)
 * image_classification_id _integer_ [OPTIONAL]
 * compass_point _string_ [OPTIONAL] (N NE E SE S SW W NW)
