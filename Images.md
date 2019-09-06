@@ -11,7 +11,7 @@ List images
 
 ### Url
     GET api/v1/{imageable_type}/{imageable_id}/images
-    e.g., api/v1/assets/A3CFFNMLECIAd/images
+    e.g., api/v1/assets/A3CFFNMLECIAD/images
 
 
 ### Request
