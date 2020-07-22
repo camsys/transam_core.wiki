@@ -1,3 +1,15 @@
+
+GET
+<host>/transit_assets/table
+
+fta_asset_class_code
+page_size
+page
+columns
+sort_column
+sort_order=ascending     
+
+Columns Available to Revenue Vehicles (bus, rail_car, ferry, other_passenger_vehicle)
       last_life_cycle_action: "Last Life Cycle Action"
       life_cycle_action_date: "Life Cycle Action Date"
       external_id: "External ID
