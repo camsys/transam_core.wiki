@@ -106,3 +106,7 @@
       description: "Description"
       quantity: "Quantity"
       quantity_unit: "Quantity Type"
+
+### Columns Available to Facilities (admin_facility, maintenance_facility, parking_facility, passenger_facility)
+      
+      WORK IN PROGRESS
