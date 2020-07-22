@@ -2,12 +2,12 @@
 GET
 <host>/transit_assets/table
 
-fta_asset_class_code
-page_size
-page
-columns
-sort_column
-sort_order=ascending     
+* **fta_asset_class_code**: The table code, valid values are `bus, rail_car, ferry, other_passenger_vehicle, service_vehicle, capital_equipment, admin_facility, maintenance_facility, passenger_facility, parking_facility`
+* **page_size**
+* **page**
+* **columns**
+* **sort_column**
+* **sort_order=ascending**
 
 
 Columns Available to Revenue Vehicles (bus, rail_car, ferry, other_passenger_vehicle)
