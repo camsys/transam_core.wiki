@@ -1,15 +1,15 @@
+# Retrieve Table
+**GET** `<host>/transit_assets/table`
 
-GET
-<host>/transit_assets/table
-
+## Parameters
 * **fta_asset_class_code**: The table code, valid values are `bus, rail_car, ferry, other_passenger_vehicle, service_vehicle, capital_equipment, admin_facility, maintenance_facility, passenger_facility, parking_facility`
-* **page_size**
-* **page**
-* **columns**
-* **sort_column**
-* **sort_order=ascending**
+* **page_size**: (Optional) The number of rows to return.
+* **page**: (Optional) The page number to return. 
+* **columns** (Optional A comma separated list of the columns to return. E.g., `asset_id,external_id,esl_category,fta_asset_class,cost` The full list of available columns for each table is listed below.
+* **sort_column** (Optional)
+* **sort_order** (Optional) `ascending` or `descending`
 
-
+## Available Columns
 Columns Available to Revenue Vehicles (bus, rail_car, ferry, other_passenger_vehicle)
       
 last_life_cycle_action: "Last Life Cycle Action"
